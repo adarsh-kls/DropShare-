@@ -2,6 +2,8 @@
 
 DropShare is an accountless content-sharing app. Share text, website links, images, and files between devices with a custom codeword.
 
+![Project Screenshot](assets/projectImage.png)
+
 ## Technology
 
 - Frontend: React, Vite, React Router DOM, Axios, Lucide React
