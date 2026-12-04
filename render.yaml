@@ -14,10 +14,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: CLIENT_URL
-        fromService:
-          type: web
-          name: dropshare-web
-          envVarKey: RENDER_EXTERNAL_URL
+        sync: false
       - key: MONGO_URI
         sync: false
       - key: AWS_REGION
@@ -34,20 +31,3 @@ services:
         value: "1"
       - key: CLEANUP_DRY_RUN
         value: "false"
-
-  - type: web
-    name: dropshare-web
-    runtime: static
-    rootDir: client
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        fromService:
-          type: web
-          name: dropshare-api
-          envVarKey: RENDER_EXTERNAL_URL
